@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ShopEasy Demo</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,Helvetica,sans-serif;background:#f8f8f8}
+    header{display:flex;justify-content:space-between;align-items:center;
+           padding:15px 30px;background:skyblue;
+           box-shadow:0 2px 5px rgba(0,0,0,.1)}
+    .logo{font-size:24px;font-weight:700;color:purple}
+    .search{flex:1;margin:0 20px;position:relative}
+    .search input{width:95%;padding:10px 40px 10px 9px;border:1px solid #ccc;
+                  border-radius:8px;font-size:16px}
+    .search button{position:absolute;right:3px;top:50%;
+                   transform:translateY(-50%);background:none;
+                   border:none;font-size:15px;cursor:pointer}
+    .user-actions button{padding:9px 5px;font-size:16px;font-weight:500;
+                         border-radius:6px;background:#fff;border:1px solid #000;
+                         cursor:pointer;margin-left:6px}
+
+    nav{background:#e0e0e0;padding:10px 30px;box-shadow:0 2px 5px rgba(0,0,0,.05);
+        display:flex;justify-content:center;gap:30px}
+    nav a{position:relative;text-decoration:none;color:#444;font-weight:500;
+          padding:6px;transition:color .3s}
+    nav a.active{color:#000;font-weight:700}
+    nav a::after{content:'';position:absolute;left:0;bottom:-2px;height:2px;width:0;
+                 background:#000;transition:width .3s}
+    nav a:hover::after,nav a.active::after{width:100%}
+
+    section{transition:opacity .4s ease,transform .4s ease;padding:20px}
+    .hidden{opacity:0;transform:translateY(10px);pointer-events:none;
+            height:0;overflow:hidden}
+    .visible{opacity:1;transform:translateY(0)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+    .card{background:#fff;padding:15px;border-radius:10px;
+          box-shadow:0 2px 5px rgba(0,0,0,.1);text-align:center}
+    .card img{width:100%;height:150px;object-fit:cover;border-radius:6px}
+    .price{margin-top:10px;font-weight:700;color:green}
+    .old-price{text-decoration:line-through;color:#888;font-size:.9em}
+    .footer-line{height:3px;background:#48bfe3;width:100%}
+    footer{background:#5e60ce;color:#fff;padding:20px 30px;text-align:center}
+    .footer-nav a{color:#fff;text-decoration:none;margin:0 10px;font-size:14px}
+    .footer-nav a:hover{text-decoration:underline}
+    .footer-copy{margin-top:10px;font-size:13px}
+
+    /* Auth forms */
+    .auth-box{max-width:350px;margin:40px auto;background:#fff;
+              padding:20px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+    .auth-box h2{text-align:center;margin-bottom:15px}
+    .auth-box input{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;
+                    border-radius:6px}
+    .auth-box button{width:100%;padding:10px;background:skyblue;
+                     border:none;border-radius:6px;font-size:16px;cursor:pointer}
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">ShopEasy</div>
+  <div class="search">
+    <form onsubmit="return searchFunction()">
+      <input id="searchInput" placeholder="Search ShopEasy.in">
+      <button>🔍</button>
+    </form>
+  </div>
+  <div class="user-actions">
+    <button onclick="showSection(signinGrid)">Sign in</button>
+    <button onclick="showSection(signupGrid)">Sign up</button>
+    <button onclick="alert('Cart feature coming soon!')">🛒 Cart</button>
+  </div>
+</header>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" id="homeLink" class="active">Home</a>
+  <a href="#" id="filamentLink">Types of filament</a>
+  <a href="#" id="colourLink">Types of colour</a>
+</nav>
+
+<!-- PRODUCTS SECTION -->
+<section id="productGrid" class="grid visible">
+  <div class="card">
+ <img src="https://i.postimg.cc/8PtjFrN2/Whats-App-Image-2025-11-13-at-17-21-01-f874ea59.jpg" alt="Letter Keychain">
+      <h3>Letter Keychain</h3>
+    <div class="price">₹114 <span class="old-price">₹199</span></div>
+    <button onclick="handleView('amount1.html')">View</button>
+  </div>
+  <div class="card">
+    <img src="https://i.postimg.cc/YqyS3KZm/Whats-App-Image-2025-11-13-at-16-38-51-95a7e4ab.jpg" alt="Custom Name Tag Keychain">
+      <h3>Custom Name Tag Keychain</h3>
+    <div class="price">₹164 <span class="old-price">₹225</span></div>
+    <button onclick="handleView('amount2.html')">View</button>
+  </div>
+    <div class="card">
+     <img src="https://i.postimg.cc/QdMQBmwt/Whats-App-Image-2025-11-11-at-21-44-53-fcc15956.jpg" alt="NameVibe Keychain">
+      <h3>NameVibe Keychain</h3>
+    <div class="price">₹164 <span class="old-price">₹225</span></div>
+    <button onclick="handleView('amount3.html')">View</button>
+  </div>
+    <div class="card">
+    <img src="https://i.postimg.cc/d17n7YHx/Whats-App-Image-2025-11-11-at-21-44-54-bf83779a.jpg" alt="Unicorn Keychain">
+      <h3>Unicorn Keychain</h3>
+    <div class="price">₹164 <span class="old-price">₹225</span></div>
+    <button onclick="handleView('amount4.html')">View</button>
+  </div>
+  <div class="card">
+  <img src="https://i.postimg.cc/jdG7yqyj/Whats-App-Image-2025-11-07-at-08-53-58-099fbba9.jpg" alt="PhotoFrame with stand" onclick="nextSlide()">
+  <h3>PhotoFrame with stand</h3>
+    <div class="price">₹198 <span class="old-price">₹225</span></div>
+    <button onclick="handleView('amount5.html')">View</button>
+  </div>
+  <div class="card">
+    <img src="https://i.postimg.cc/jjvL5yK0/Whats-App-Image-2025-11-07-at-10-54-50-03bd0c20.jpg" alt="Birthday Frame" onclick="nextSlide()">
+      <div class="caption">Birthday Frame</div>
+    <div class="price">₹430 <span class="old-price">₹500</span></div>     
+    <button onclick="handleView('amount6.html')">View</button>
+  </div>
+  <div class="card">
+ <img src="https://i.postimg.cc/43XqNgLz/Whats-App-Image-2025-11-07-at-08-53-58-6ab0890f.jpg" alt="Wood Engraved Frame" onclick="nextSlide()">
+      <div class="caption">Wood Engraved Frame</div>
+    <div class="price">₹330 <span class="old-price">₹400</span></div>     
+    <button onclick="handleView('amount7.html')">View</button>
+  </div>
+    <div class="card">
+    <img src="https://i.postimg.cc/mgSRSVKN/Whats-App-Image-2025-11-07-at-08-53-58-ee900066.jpg" alt="Designer Table Frame" onclick="nextSlide()">
+      <div class="caption">Designer Table Frame</div>
+    <div class="price">₹430 <span class="old-price">₹500</span></div>     
+    <button onclick="handleView('amount8.html')">View</button>
+  </div>
+    <div class="card">
+   <img src="https://i.postimg.cc/HkGtNXhY/Whats-App-Image-2025-11-11-at-21-44-54-04fbd41c.jpg" alt="Ganesh Toy">
+      <div class="caption">Ganesh Toy</div>
+    <div class="price">₹430 <span class="old-price">₹500</span></div>     
+    <button onclick="handleView('amount9.html')">View</button>
+  </div>
+    <div class="card">
+   <img src="https://i.postimg.cc/JzQV7b8P/Whats-App-Image-2025-11-13-at-17-42-54-00c64266.jpg" alt="Cat Toy">
+      <div class="caption">Cat Toy</div>
+    <div class="price">₹430 <span class="old-price">₹500</span></div>     
+    <button onclick="handleView('amount10.html')">View</button>
+  </div>
+</section>
+
+<!-- FILAMENT LIST -->
+<section id="filamentGrid" class="hidden">
+  <h2>Types of Filament</h2>
+  <ul>
+    <li>PLA</li><li>ABS</li><li>PETG</li><li>TPU</li><li>Nylon</li>
+  </ul>
+</section>
+
+<!-- COLOUR SECTION -->
+<section id="colourGrid" class="hidden">
+  <h2>Types of Colour</h2>
+  <div style="background:yellow;padding:10px;margin:5px">Yellow</div>
+  <div style="background:skyblue;padding:10px;margin:5px">Sky Blue</div>
+</section>
+
+<!-- SIGNUP SECTION -->
+<section id="signupGrid" class="hidden">
+  <div class="auth-box">
+    <h2>Sign Up</h2>
+    <input type="text" id="su_name" placeholder="Name" required>
+    <input type="email" id="su_email" placeholder="Email" required>
+    <input type="password" id="su_pass" placeholder="Password" required>
+    <button onclick="doSignup()">Register</button>
+  </div>
+</section>
+
+<!-- SIGNIN SECTION -->
+<section id="signinGrid" class="hidden">
+  <div class="auth-box">
+    <h2>Sign In</h2>
+    <input type="email" id="si_email" placeholder="Email" required>
+    <input type="password" id="si_pass" placeholder="Password" required>
+    <button onclick="doSignin()">Login</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer-line"></div>
+<footer>
+  <div class="footer-nav"><a href="#">About Us</a><a href="#">Contact</a></div>
+  <div class="footer-copy">© 2025 ShopEasy. All rights reserved.</div>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+/* ---------- COMMON UI ---------- */
+function searchFunction(){
+  alert('Searching for: '+document.getElementById('searchInput').value.trim());
+  return false;
+}
+const productGrid  = document.getElementById('productGrid');
+const filamentGrid = document.getElementById('filamentGrid');
+const colourGrid   = document.getElementById('colourGrid');
+const signupGrid   = document.getElementById('signupGrid');
+const signinGrid   = document.getElementById('signinGrid');
+const links        = document.querySelectorAll('nav a');
+function showSection(sec){
+  [productGrid,filamentGrid,colourGrid,signupGrid,signinGrid]
+    .forEach(s=>{s.classList.add('hidden');s.classList.remove('visible');});
+  sec.classList.remove('hidden');sec.classList.add('visible');
+}
+function makeActive(link){links.forEach(l=>l.classList.remove('active'));if(link)link.classList.add('active');}
+document.getElementById('homeLink').onclick=e=>{e.preventDefault();showSection(productGrid);makeActive(e.target);}
+document.getElementById('filamentLink').onclick=e=>{e.preventDefault();showSection(filamentGrid);makeActive(e.target);}
+document.getElementById('colourLink').onclick=e=>{e.preventDefault();showSection(colourGrid);makeActive(e.target);}
+
+/* ---------- AUTH & VIEW ---------- */
+function handleView(productUrl){
+  if(localStorage.getItem('loggedIn')==='true'){
+    window.location.href = productUrl;
+  }else{
+    alert("You need to sign up before your first purchase.");
+    localStorage.setItem('redirectAfterLogin', productUrl);
+    showSection(signupGrid);
+  }
+}
+
+/* ---------- SIGN-UP ---------- */
+function doSignup(){
+  const email=document.getElementById('su_email').value;
+  const pass=document.getElementById('su_pass').value;
+  if(email && pass){
+    localStorage.setItem('userEmail',email);
+    localStorage.setItem('userPass',pass);
+    localStorage.setItem('loggedIn','true');
+    alert("Signup successful!");
+    const redirectUrl=localStorage.getItem('redirectAfterLogin');
+    if(redirectUrl){ localStorage.removeItem('redirectAfterLogin'); window.location.href=redirectUrl; }
+    else{ showSection(productGrid); makeActive(document.getElementById('homeLink')); }
+  }
+}
+
+/* ---------- SIGN-IN ---------- */
+function doSignin(){
+  const email=document.getElementById('si_email').value;
+  const pass=document.getElementById('si_pass').value;
+  if(email===localStorage.getItem('userEmail') && pass===localStorage.getItem('userPass')){
+    localStorage.setItem('loggedIn','true');
+    alert("Login successful!");
+    const redirectUrl=localStorage.getItem('redirectAfterLogin');
+    if(redirectUrl){ localStorage.removeItem('redirectAfterLogin'); window.location.href=redirectUrl; }
+    else{ showSection(productGrid); makeActive(document.getElementById('homeLink')); }
+  }else{
+    alert("Invalid credentials!");
+  }
+}
+</script>
+</body>
+</html>
